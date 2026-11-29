@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSI 就是搜索：把"自我改进"当成 scaling 问题来做</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f8f9fa;--text:#1a1a2e;--text-secondary:#374151;
+  --accent:#0f3460;--accent-light:#1a4f8a;--surface:#ffffff;
+  --border:#e5e7eb;--muted:#6b7280;--green:#16a34a;
+  --red:#dc2626;--blue:#2563eb;
+  --header-grad:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);
+}
+[data-theme="dark"]{
+  --bg:#0d1117;--text:#c9d1d9;--text-secondary:#8b949e;
+  --accent:#58a6ff;--surface:#161b22;--border:#30363d;
+  --header-grad:linear-gradient(135deg,#010409 0%,#0d1117 50%,#161b22 100%);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.8;transition:background .3s,color .3s}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0%;z-index:100;
+  background:linear-gradient(90deg,#0f3460,#2563eb,#16a34a);transition:width .15s}
+
+#theme-toggle{position:fixed;top:16px;right:16px;z-index:90;width:44px;height:44px;
+  border-radius:50%;border:1px solid var(--border);background:var(--surface);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:all .3s}
+#theme-toggle:hover{transform:scale(1.1);box-shadow:0 4px 16px rgba(0,0,0,.15)}
+
+.header{background:var(--header-grad);padding:80px 24px 60px;text-align:center;color:#fff}
+.header h1{font-size:2rem;font-weight:700;line-height:1.35;max-width:760px;margin:0 auto 16px;
+  letter-spacing:-.01em}
+.header .subtitle{font-size:1.05rem;opacity:.85;max-width:640px;margin:0 auto 24px;
+  line-height:1.7}
+.header .meta{font-size:.85rem;opacity:.6;margin-bottom:20px}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+  padding:4px 14px;border-radius:20px;font-size:.8rem;backdrop-filter:blur(4px)}
+
+.highlight-box{border-left:4px solid var(--blue);background:var(--surface);
+  padding:20px 24px;margin:28px 0;border-radius:0 8px 8px 0;
+  box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.highlight-box p{color:var(--text);font-size:.95rem;line-height:1.75}
+.highlight-box strong{color:var(--accent)}
+
+.main{max-width:800px;margin:0 auto;padding:40px 24px 60px}
+.main h2{font-size:1.4rem;font-weight:700;margin:48px 0 16px;padding-top:8px;
+  color:var(--text);border-bottom:2px solid var(--border);padding-bottom:10px;
+  letter-spacing:-.01em}
+.main h2:first-child{margin-top:0}
+.main p{margin-bottom:18px;color:var(--text-secondary);font-size:1rem;line-height:1.9}
+.main strong{color:var(--text);font-weight:600}
+.main em{font-style:italic;color:var(--muted)}
+.main code{background:var(--surface);border:1px solid var(--border);
+  padding:2px 7px;border-radius:4px;font-size:.88em;font-family:"SF Mono",Monaco,Consolas,monospace;
+  color:var(--red)}
+.main pre{background:var(--surface);border:1px solid var(--border);
+  padding:16px 20px;border-radius:8px;overflow-x:auto;margin:20px 0}
+.main pre code{background:none;border:none;padding:0;color:var(--text)}
+.main a{color:var(--accent)}
+
+.roles-table{width:100%;border-collapse:collapse;margin:24px 0;font-size:.93rem}
+.roles-table th{background:var(--surface);border:1px solid var(--border);
+  padding:10px 14px;text-align:left;color:var(--text);font-weight:600}
+.roles-table td{border:1px solid var(--border);padding:10px 14px;
+  color:var(--text-secondary);vertical-align:top;line-height:1.7}
+.roles-table td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
+.roles-table tr:nth-child(even) td{background:var(--surface)}
+
+.footer{max-width:800px;margin:0 auto;padding:20px 24px 60px;text-align:center;
+  border-top:1px solid var(--border)}
+.footer p{color:var(--muted);font-size:.85rem;line-height:1.7}
+.footer a{color:var(--accent);text-decoration:none}
+.footer a:hover{text-decoration:underline}
+
+@media(max-width:640px){
+  .header{padding:48px 16px 36px}
+  .header h1{font-size:1.5rem}
+  .header .subtitle{font-size:.95rem}
+  .main{padding:28px 16px 40px}
+  .main h2{font-size:1.2rem;margin:32px 0 12px}
+  .main p{font-size:.95rem}
+  .highlight-box{margin:20px 0;padding:16px 18px}
+  .roles-table{font-size:.85rem}
+  .roles-table th,.roles-table td{padding:8px 10px}
+  #theme-toggle{top:10px;right:10px;width:38px;height:38px;font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<button id="theme-toggle" onclick="toggleTheme()" aria-label="切换主题">🌙</button>
+
+<div class="header">
+  <h1>RSI 就是搜索：把"自我改进"当成 scaling 问题来做</h1>
+  <div class="meta">解读 Cheng Tan《RSI Is Scaling Search》 · 2026-11-30</div>
+  <div class="subtitle">训练配方、数据、奖励、工具、harness——所有能提升模型的手段共享同一个结构：探索，保留改善。自我改进的实用问题不是"能不能"，而是怎么把这条搜索扩起来。</div>
+  <div class="tags">
+    <span class="tag">RSI</span>
+    <span class="tag">Agent 自进化</span>
+    <span class="tag">Harness 设计</span>
+    <span class="tag">RSearch</span>
+    <span class="tag">Claude Code</span>
+  </div>
+</div>
+
+<div class="main">
+
+<p>想提升一个模型在 benchmark 上的表现，你能动的东西其实很多：训练配方、超参、数据、奖励、工具、harness。它们处在不同的层，但共享同一个结构——<strong>探索可能的系统，保留让目标变好的改动</strong>。研究者传统上手工跑这个循环：提出假设、设计实验、解读结果、决定下一次尝试。现在 agent 能接管其中越来越多的环节。</p>
+
+<p>于是自我改进的实用问题变了：不是"能不能"，而是<strong>"怎么把这个搜索 scale 起来"</strong>。这是谭铖（Cheng Tan）在博客《RSI Is Scaling Search》里给出的统一视角。谭铖的背景值得注意：FoldToken、dyAb 蛋白质语言模型，SimVPv2 时空预测，近两年转向 AI-scientist 基建——Intern-Atlas（方法演化图谱）、ResearchPulse（方法-实验链）。从"用 AI 做科学"到"让 AI 自己做科研"，他的路径是连续的。这篇博客是他的方法论陈述，配套的 <a href="https://github.com/OpenRaiser/RSearch" target="_blank" rel="noopener">RSearch 框架</a>已经开源。</p>
+
+<h2>More tokens need somewhere to go</h2>
+
+<p>全文最锋利的一句话是：更长的答案是一种花推理算力的方式，<strong>科研提供了另一种</strong>——更多假设、更多实验、更多基于反馈的决策修正。</p>
+
+<div class="highlight-box">
+<p>推理算力翻倍时，长答案只是去处之一；另一个去处是<strong>一个持续运转的实验循环</strong>。但这个预算必须活过单次会话——新会话可能重复旧失败，并行尝试可能都在等同一个依赖，更多输出可能产出更多答案却没有共享的评判标准。</p>
+</div>
+
+<p>工程挑战因此被定义得很干净：让 token 消耗在一个研究过程上<strong>持续且可靠</strong>地流动。有用的单元是"一次产出证据、并告知下一步的尝试"——这是全部分析的最小颗粒。</p>
+
+<h2>搜索的四个维度</h2>
+
+<p><strong>搜索空间</strong>：什么能变、什么必须锁死、什么样的观察值再开一个实验。这里有个容易被忽略的细节：一个从未启动的测试，和一个有效跑完但不涨分的测试，传递的信息完全不同。把这种区别记录下来，探索才是累积的——后面的尝试能看到哪些区域去过、哪些假设死了、不确定性还剩在哪。</p>
+
+<p><strong>搜索速度</strong>：独立的尝试并行推进，各自的工作环境互不干扰，证据就绪即返回——一个实验不该等无关实验结束才能被评估。便宜模型铺宽探索面。但吞吐的真瓶颈往往不在模型：共享硬件、API 限额、慢评测、反复修工具会把多余容量吃光。速度的意义只有一个：缩短"到下一个有信息量的观察"的等待。</p>
+
+<p><strong>搜索效率</strong>：跑得越快，犯错也越快。若干尝试共享同一个错误假设、或败于同一个坏工具时，增加数量几乎不增加信息。这就是强推理模型的用武之地——advisor 质疑假设、对照预期与观察、设计更有信息量的下一个实验。评判标准很冷酷：<strong>建议必须改变下一次尝试，而不是听起来有说服力</strong>。</p>
+
+<p><strong>搜索连续性</strong>：目标、实验、结果、失败路径、可复用经验要活到下一次会话。新会话需要知道两件事：学到了什么，还有什么在跑——是恢复，不是重复。存 transcript 只是开始，让下一次会话用起来才算数。</p>
+
+<h2>RSearch：把治理写进架构</h2>
+
+<p>RSearch 几乎完全复用 Claude Code 的现有能力——一条 <code>/rsearch</code> 命令，给目标和约束就开跑。它的核心贡献不是新机制，而是四个角色的分权：</p>
+
+<table class="roles-table">
+  <tr><th>角色</th><th>决定什么</th><th>永远不做什么</th></tr>
+  <tr><td>Main（启动窗口）</td><td>锁目标、派活、批规则修订、恢复会话</td><td>不跑实验、不前台阻塞等待</td></tr>
+  <tr><td>Worker</td><td>扩搜索空间、跑实验、交收据</td><td>不能改锁死的检查，不能自我验收</td></tr>
+  <tr><td>Advisor（强模型）</td><td>审原始证据、否决无效产物、终审验收</td><td>不管琐碎调度</td></tr>
+  <tr><td>Flower（效率观察）</td><td>测 Worker/Advisor 的空闲等待与评审延迟，提流程规则修正并验证效果</td><td>不直接指挥执行、不改任务和规则</td></tr>
+</table>
+
+<p>机制上三件事最关键：<code>OKR.md</code> 锁死评分尺（validation score ≥ 80，评测数据不许动），<code>search.yaml</code> 开放新维度——尺子不动，空间可以长；每批快照、评分隔离；所有状态落盘，跨会话恢复。<strong>这本质上是把"验证必须外置于执行者"做成了架构</strong>——Worker 不能自我验收，与 weight-space survey 的结论同构：写权限放开之后，谁改，谁审计。</p>
+
+<div class="highlight-box">
+<p>放进 RSI 谱系看：Anthropic 的纲领文章画了实验闭环，ADAS 与 Darwin Gödel Machine 搜索 agent 设计本身，Meta FAIR 让 agent 自己改写记忆指令，GUARD 给改动上门控——这篇博客把它们统一成一句话：<strong>自我改进就是扩搜索</strong>，并给出能跑的最小 harness。Flower 尤其值得注意：它优化的是流程本身，相当于 process 层的 Meta——Meta FAIR 优化"记什么"，Flower 优化"怎么干活"。</p>
+</div>
+
+<h2>四个不服气的问题</h2>
+
+<p>其一，四象限是叙事框架而非新科学，每个维度都有对应文献；真正的增量是那张分权表。其二，整套机制的前提是<strong>可验证的固定目标</strong>——评分尺锁死是 Goodhart 防线，但开放目标下尺子本身也要被搜索，这套机制直接失效。其三，强模型 Advisor 是 token 大户，博客没给效率账：多少 token 换多少提升。其四，无限回归没走完——Flower 改规则要 Main 审批，Main 是人。空间、速度、效率、连续性都扩了，<strong>流程的元修改权还在人手里</strong>。博客结尾那句"让搜索器本身成为搜索变量"是下一步的伏笔，也是递归真正的门槛。</p>
+
+<p>对做 agent 系统的人，有三条原则可以直接搬走：主会话只治理不执行；验收交给不同的模型；规则改动走审批。RSearch 的价值不在框架——它只是 Claude Code 上的一层 skill——而在于把 RSI 从愿景词变成了一张角色分工表。</p>
+
+</div>
+
+<div class="footer">
+  <p>原文：<a href="https://chengtan9907.github.io/blog/rsi-is-search/" target="_blank" rel="noopener">RSI Is Scaling Search — Cheng Tan</a> ｜ 代码：<a href="https://github.com/OpenRaiser/RSearch" target="_blank" rel="noopener">OpenRaiser/RSearch</a></p>
+  <p style="margin-top:8px">基于原文观点的中文解读与延伸思考</p>
+</div>
+
+<script>
+const bar=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  bar.style.width=h>0?(window.scrollY/h*100+'%'):'0%';
+});
+function toggleTheme(){
+  const html=document.documentElement;
+  const isDark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',isDark?'light':'dark');
+  document.getElementById('theme-toggle').textContent=isDark?'🌙':'☀️';
+  localStorage.setItem('theme',isDark?'light':'dark');
+}
+(function(){
+  const saved=localStorage.getItem('theme');
+  if(saved){
+    document.documentElement.setAttribute('data-theme',saved);
+    document.getElementById('theme-toggle').textContent=saved==='dark'?'☀️':'🌙';
+  }
+})();
+</script>
+</body>
+</html>
