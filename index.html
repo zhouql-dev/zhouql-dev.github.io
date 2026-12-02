@@ -264,6 +264,11 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/continuous-memory-machines.html">连续记忆机器：给递归网络装上"海马体 + 新皮层"</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-02</span><span class="article-sep">&middot;</span><span class="article-tag">记忆架构 &middot; RNN &middot; CTM &middot; 可解释性</span></div>
+<p class="article-desc">RNN 把整个历史压进一个向量，短期计算和长期记忆互相挤兑——认知科学的互补学习系统理论说这是结构性的：快速编码新经验和稳定保存旧知识天生矛盾。Sakana AI 的 CMM 在 CTM 的短时记忆旁加了一个持久长时记忆库，每步把 STM 和 LTM 拼接后交给一个小 Transformer，读写策略完全靠学，没有手工寻址。算法任务上 copy loss 从 0.31 压到 0.05 以下；训练只见长度 4–16 的序列，分布外长度 50 上拿到 72.1%（DNC 掉回 55.8%，接近瞎猜）；39×39 迷宫整迷宫准确率 37.4%→61.6%，且注意力仍沿路径扫描，CTM 的可解释性保住了。注意力分析最有洞察：copy 任务 STM 全查 LTM，迷宫这类纯短时推理里模型干脆绕过两个记忆库走 sink token——记忆用不用是学出来的策略，不是架构强加的。作者含 Transformer 论文八君子之一 Llion Jones，代码已开源。</p>
+</li>
+<li class="article-item">
 <h2><a href="papers/universal-scaling-law.html">Universal Scaling Law：scaling law 从“终点照”升级为“全程录像”</a></h2>
 <div class="article-meta"><span class="article-date">2026-11-30</span><span class="article-sep">&middot;</span><span class="article-tag">scaling law &middot; 凸优化 &middot; 多模态 &middot; 预训练</span></div>
 <p class="article-desc">Kaplan 以来的 scaling law 只预测训练终点的 loss，FAIR 这篇把它扩展到整条训练轨迹：终点律给绝对量级，scaling collapse 给相对形状 Φ(x)，仿射插值得到任意时刻、任意规模的 loss。引入 T<sub>offset</sub> 后 collapse 残差降约两个数量级；凸优化理论给出 Φ(x) 闭式解与 η、λ 的 1/√T 缩放律。实测：7B 全轨迹预测偏差 &lt;0.5%，MAI-Base-2 仅用 3 个 checkpoint 外推 130 倍计算量最大偏差 0.68%，DataDecide 2750 条轨迹全部验证通过；LAMBADA/HellaSwag 指标、参数范数、Transfusion 多模态同样服从同一公式。训练监控、小模型 proxy 可信度、算力规划自此有了理论锚点。</p>
