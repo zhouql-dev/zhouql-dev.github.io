@@ -264,6 +264,11 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/freehand-agent-harness.html">Freehand：Bitter Lesson 之刃，砍向 Agent Harness</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-03</span><span class="article-sep">&middot;</span><span class="article-tag">Agent Harness &middot; bash 单工具 &middot; 上下文自管理</span></div>
+<p class="article-desc">微软研究院把 Bitter Lesson 从模型层砍到 harness 层：八个主流 harness 都在任务开始前替模型做掉三类决定——怎么做（Codex 静态前缀 15.1K token）、用什么做（22–34 个工具入口）、记什么（append-only 历史 + 阈值压缩）。preset 是对弱模型的补课，对 frontier 模型却是笼子。Freehand 只有一条规则：给模型一个 shell、自己的记忆和一个计费器——约 200 词提示词、唯一工具 bash 且超时由模型自定、历史以原生格式存成 transcript.json 让模型用 bash 自行修剪重组，甚至把截图 base64 塞进上下文「看」。11 个设置全胜 Codex/Claude Code/Gemini CLI，平均 +5.1 分、成本省 49%；消融钉死因果：塞回 Codex 提示词与工具掉 2.5–3.8 分、成本涨 53–68%。最有力的证据是反转曲线：同一份代码，弱模型上第一方 harness 反超 5.1–6.7 分，frontier 档全部倒输——帮弱模型，伤强模型。三点可搬：harness 宪法写边界不写方法、计费器是性价比之王、transcript-as-file 一个原语覆盖裁剪压缩查图。</p>
+</li>
+<li class="article-item">
 <h2><a href="papers/continuous-memory-machines.html">连续记忆机器：给递归网络装上"海马体 + 新皮层"</a></h2>
 <div class="article-meta"><span class="article-date">2026-12-02</span><span class="article-sep">&middot;</span><span class="article-tag">记忆架构 &middot; RNN &middot; CTM &middot; 可解释性</span></div>
 <p class="article-desc">RNN 把整个历史压进一个向量，短期计算和长期记忆互相挤兑——认知科学的互补学习系统理论说这是结构性的：快速编码新经验和稳定保存旧知识天生矛盾。Sakana AI 的 CMM 在 CTM 的短时记忆旁加了一个持久长时记忆库，每步把 STM 和 LTM 拼接后交给一个小 Transformer，读写策略完全靠学，没有手工寻址。算法任务上 copy loss 从 0.31 压到 0.05 以下；训练只见长度 4–16 的序列，分布外长度 50 上拿到 72.1%（DNC 掉回 55.8%，接近瞎猜）；39×39 迷宫整迷宫准确率 37.4%→61.6%，且注意力仍沿路径扫描，CTM 的可解释性保住了。注意力分析最有洞察：copy 任务 STM 全查 LTM，迷宫这类纯短时推理里模型干脆绕过两个记忆库走 sink token——记忆用不用是学出来的策略，不是架构强加的。作者含 Transformer 论文八君子之一 Llion Jones，代码已开源。</p>
