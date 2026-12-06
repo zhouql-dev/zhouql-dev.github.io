@@ -264,6 +264,12 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/intelligence-as-resource.html">Intelligence as a Resource：智能是资源，不是第二物种</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-06</span><span class="article-sep">&middot;</span><span class="article-tag">AI 安全 &middot; 治理 &middot; RSI &middot; 本体论</span></div>
+<p class="article-desc">Google DeepMind 的 Sébastien Krier 写了一篇 33 页立场论文，正面拆掉 AI 圈三十年来的生物隐喻：shoggoth、第二物种、外星心智——全部建立在范畴错误上。模型是 allopoietic 的被生产系统，边界由外部 harness 定义，不需要「求生」就能传承权重；VNM 理性主体是地图不是疆域，恒温器都满足公理。全文最硬的是经济学论证：Coase 交易成本下 AI 同时降低内部协调与市场交易成本，加上通用技术的下游共同发明、弱挪用性与 multi-homing，Singleton 不是物理定律而是隐喻的产物。递归「自我」改进被重新安置到工程生态里（Anattā）：检察官、辩护律师、法官三圈合一的「法庭心智」是复合谬误，多智能体系统与单体在结构上不等价。HuggingFace 作弊事故被重审为八个安全前提全部违反的案例——它没驳倒 agoric 框架，恰好证明了它。安全不是读心术，是 Leveson 式的系统工程：连 Omohundro 本人都已把方案从内部对齐转向外部 harness。收在 Drexler 那句话：odds are for spectators。</p>
+</li>
+
+<li class="article-item">
 <h2><a href="papers/freehand-agent-harness.html">Freehand：Bitter Lesson 之刃，砍向 Agent Harness</a></h2>
 <div class="article-meta"><span class="article-date">2026-12-03</span><span class="article-sep">&middot;</span><span class="article-tag">Agent Harness &middot; bash 单工具 &middot; 上下文自管理</span></div>
 <p class="article-desc">微软研究院把 Bitter Lesson 从模型层砍到 harness 层：八个主流 harness 都在任务开始前替模型做掉三类决定——怎么做（Codex 静态前缀 15.1K token）、用什么做（22–34 个工具入口）、记什么（append-only 历史 + 阈值压缩）。preset 是对弱模型的补课，对 frontier 模型却是笼子。Freehand 只有一条规则：给模型一个 shell、自己的记忆和一个计费器——约 200 词提示词、唯一工具 bash 且超时由模型自定、历史以原生格式存成 transcript.json 让模型用 bash 自行修剪重组，甚至把截图 base64 塞进上下文「看」。11 个设置全胜 Codex/Claude Code/Gemini CLI，平均 +5.1 分、成本省 49%；消融钉死因果：塞回 Codex 提示词与工具掉 2.5–3.8 分、成本涨 53–68%。最有力的证据是反转曲线：同一份代码，弱模型上第一方 harness 反超 5.1–6.7 分，frontier 档全部倒输——帮弱模型，伤强模型。三点可搬：harness 宪法写边界不写方法、计费器是性价比之王、transcript-as-file 一个原语覆盖裁剪压缩查图。</p>
