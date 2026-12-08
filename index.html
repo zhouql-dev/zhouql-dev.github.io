@@ -264,6 +264,11 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/pixel-is-all-you-need.html">Pixel is All You Need：把语言装进画布里，LLM 的三大法则照样成立</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-08</span><span class="article-sep">&middot;</span><span class="article-tag">多模态 &middot; 纯像素生成 &middot; 统一模态 &middot; Scaling Law</span></div>
+<p class="article-desc">诊断实验证明现有视觉生成器只是「renderer」：开源图像/视频模型画布推理全灭，Qwen-Image-2.1 的文本编码器里 140/150 道题答案已在「脑中」却画不出来，LoRA 后训练也只学会照抄。本文在纯像素世界从零训练无文本通路的生成模型（7.6M-458M），LLM 的三大标志行为全部重现——幂律 scaling（458M 外推误差仅 2%）、逐帧 CoT 涌现（Word Problems 78.6% vs 直答 1%）、RL 超最优 SFT（84.6% vs 39.0%），数点涂色、描线求和等跨模态任务照做不误。</p>
+</li>
+<li class="article-item">
 <h2><a href="papers/recurloop.html">把深度循环和 token 循环叠在一起，为什么反而更差？——Recurloop Transformer 的破局</a></h2>
 <div class="article-meta"><span class="article-date">2026-12-07</span><span class="article-sep">&middot;</span><span class="article-tag">架构 &middot; 参数效率 &middot; 循环计算 &middot; Transformer</span></div>
 <p class="article-desc">参数效率的两条主流路线——token 内深度循环（Looped）与跨 token 状态反馈（Recycler、Full-bandwidth）——直觉上应该叠加，Recurloop 论文用 113M 到 1.3B 四个尺度的实验证明：串行叠加反而更差（单流融合在每个验证点都落后纯 Looped），破局思路是把两条流做成非对称分离——Current 流管当下 token，History 流携带门控 RMS 重标定后的压缩历史，跨 pass 反馈只走宽度不占深度。结果：113M 单 epoch 等效 FLOP 只要 0.50 倍、400M 只要 0.418 倍追平稠密基线终损，QA BPB 在 1.3B 上领先 0.147；K×T 扫描显示「浅而多 pass」优于「深而少 pass」，垂直深度 T 对 GSM8K 有超线性增益。代价是 MFU 税（31%-42%），但 wall-clock 仍提速 1.64-1.85 倍。</p>
