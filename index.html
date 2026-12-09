@@ -264,6 +264,11 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/llm-as-oracle.html">德尔菲神谕装进了口袋：你有多常让 AI 替你做决定？</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-10</span><span class="article-sep">&middot;</span><span class="article-tag">LLM-as-Oracle &middot; 用户研究 &middot; 过度依赖 &middot; Stanford NLP</span></div>
+<p class="article-desc">Stanford NLP + Oxford 首次把「把 AI 当神谕」变成可测量的对象：三份数据集、20 万条真实对话、8 角色 2 维度类型学（judge κ=0.68）。实际 top-3 的神谕角色，49% 被本人自评为 bottom-3——52 位捐赠者只有 12 人答对自己最高频的用法；同一个对话者标注「AI」比标注「人类」让神谕请求接近翻倍（20.0% vs 11.1%），顺从与抬杠的模型都会推高神谕率。Prompting 与 DPO 都能把神谕率降下来，但 reward model 会给爱问澄清问题的模型打更低的分——评估器的 bug 被实验钉死。</p>
+</li>
+<li class="article-item">
 <h2><a href="papers/ark-attention-routing.html">不是每个 Token 都配得上 Softmax：Ark 把内存分配变成了学习问题</a></h2>
 <div class="article-meta"><span class="article-date">2026-12-09</span><span class="article-sep">&middot;</span><span class="article-tag">KV Cache &middot; 注意力路由 &middot; 线性注意力 &middot; 内存分层</span></div>
 <p class="article-desc">CMU + NVIDIA 的 Ark 在每个 KV 组里放一个极小路由器，写入时逐 token 决定进 KV cache 还是折叠进递归状态：只存约十分之一的内存，检索精度打平全 softmax Transformer；64K 长上下文解码吞吐达到 FlashAttention-4 的 3.8 倍。干预实验证明检索能力精确悬在那 10% 的缓存条目上。</p>
