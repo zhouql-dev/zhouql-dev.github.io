@@ -1211,6 +1211,16 @@
       <div class="section-label" style="margin-top:36px;">技术博客</div>
         <ul class="article-list">
           <li class="article-item featured">
+<h2><a href="blog/code-as-pixels.html">代码即像素：让语言模型用 Python 程序接管图像扩散</a></h2>
+<div class="article-meta"><span class="badge">前沿</span>2026-12-12<span class="sep">扩散模型</span><span class="sep">VLM Agent</span><span class="sep">图像编辑</span></div>
+<div class="article-desc">港大/清华/丰田/NYU 的 training-free 框架：VLM agent 在去噪中途解码预览图，用 Python 直接改像素，RGB 差分自动生成 mask，冻结扩散只重画改动区——未编辑像素零重建。多轮编辑 10 轮成功率 96% vs 单轮编辑器 0–7%；Qwen-Image 七基准 69.9→79.9 超 Nano-Banana-Pro，MiniMax-H3 加测试时扩展 Elo 1134.1 登顶反超闭源；RISEBench++ 42% 为开源基线 3 倍。开源与闭源的差距来自文本条件接口而非生成容量。</div>
+</li>
+          <li class="article-item featured">
+<h2><a href="blog/language-denoising.html">语言去噪目标：让有限数据多撑几个 epoch</a></h2>
+<div class="article-meta"><span class="badge">前沿</span>2026-12-12<span class="sep">预训练</span><span class="sep">Scaling Law</span><span class="sep">数据效率</span></div>
+<div class="article-desc">Cornell/Stanford 让 2019 年 BERT vs GPT 之争重新开庭：CLM 对重复数据过拟合极快，而在保持 causal decoder 不动的前提下掺入去噪目标，每 pass 重采样 corruption 就是每 epoch 一个新视图——本质是数据增强。两个标量乘子讲清全部收益：单 epoch 开销仅 +1.5%，过拟合罚砍半（FIM 单 span 只减 10%，多 span 才有效）；开销线性涨、罚指数跌，数据越紧越该把掺入比例推到 0.9。GSM8k 下游真实受益，与 weight decay 互补联调降幅近翻倍。最优预训练目标是数据体制的函数。</div>
+</li>
+          <li class="article-item featured">
 <h2><a href="blog/loopvim.html">LoopViM：给视觉推理加一块“小黑板”，3D 重建算力砍掉 4.7 倍</a></h2>
 <div class="article-meta"><span class="badge">前沿</span>2026-12-12<span class="sep">3D重建</span><span class="sep">循环Transformer</span><span class="sep">thinking budget</span></div>
 <div class="article-desc">Westlake/Tübingen 把循环 Transformer 的全局通信从 N 个 dense token 剥离给一块 L≪N 的持久工作记忆，O(R·N²) → O(R·NL)；Gather/Broadcast 双地址让“收集”和“分发”分开学，冻结记忆掉 6.6pp。一套权重同时覆盖 16 种“记忆容量 × 循环深度”配置，推理时随选——视觉版 thinking budget。med 档用 DVLT R16 的 23.4% 算力三项指标全面反超，五档算力全部低于九个基线，1000 视图实测加速 3×–12×。对长视频检索的启示：不是筛 token，是换通信介质。</div>
