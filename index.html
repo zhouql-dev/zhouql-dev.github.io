@@ -264,6 +264,21 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/flex-failure-search.html">谢谢你的失败：FLEx 把错误尝试变成搜索的方向</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-17</span><span class="article-sep">&middot;</span><span class="article-tag">Test-Time Scaling &middot; 对比解码 &middot; 推理</span></div>
+<p class="article-desc">Meta Superintelligence Labs / UC Berkeley 把「把错误放回上下文反而更差」这个反复被观测的现象翻译成机制：失败上下文的实质是分布位移，可测就能外推掉。解码时同一模型跑干净 + 失败两份上下文，logit 外推 z=(1+λ)·z_clean−λ·z_failure，负向条件第一次是这一题上的真实失败（online、按题定制、零训练）。8 模型 6 benchmark，solve@8 均值 42.81→46.15（比独立采样 +3.3pp、比顺序修订 +11.5pp），唯一在全部 8 个模型上 95% 置信区间都不含零的方法，多样性反而多 5.9pp。代码域要反向外推——方向本身成了反馈信息量的指示器。用 FLEx 轨迹做 SFT，token 匹配下 pass@8 +5.7 对 +0.3。</p>
+</li>
+<li class="article-item">
+<h2><a href="papers/bca-bidirectional-causal-attention.html">BCA：让 KV Cache 里的 Key 重新看见未来</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-17</span><span class="article-sep">&middot;</span><span class="article-tag">注意力机制 &middot; KV Cache &middot; 长上下文</span></div>
+<p class="article-desc">Meta MRS 戳破 KV cache「写入即冻结」这个二十年默认设定：因果性只约束 step t 的 query，从不约束 query 读到的 key。用分段线性注意力给每个早期 key 编码右上下文，靠 shared-prefix 形式把 O(n²) 个段状态压成 O(n) 个前缀状态、一次扫描服务所有 key，再代数折叠回标准注意力（SLA 置零即精确退回 full attention）——缓存仍 append-only，存储冻结、呈现自更新。反着找针（先给答案再给钥匙）上 Full+SWA 在 128K 只剩 2.6%、BCA 保住 89.2%；等 loss 省 15–26% 算力，RULER 128K 37.9 对 19.8。</p>
+</li>
+<li class="article-item">
+<h2><a href="papers/fast-weight-external-memory.html">Fast Weight External Memory：给语言模型装一块它自己能读写的“外置海马体”</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-17</span><span class="article-sep">&middot;</span><span class="article-tag">Agent Memory &middot; 长上下文 &middot; 持续学习</span></div>
+<p class="article-desc">MIT 给 Qwen3.5-4B 挂一块 200 MiB 的 MLP 外置记忆：记忆权重投影成 10,240 个 weight embedding token，与被驱逐的 4K 上下文块一起过一次前向，FWP 头直接写出 ΔW——零梯度写入、骨干权重不动，写入成本就是一次 prefill。读取由不确定性门控触发：下一 token 熵 >3.0 时读率 29.4%（低熵时的 17 倍），事实被挤出窗口时读次数从 0 变 3.2 次——模型知道自己不知道。16K 到 1M token 峰值显存恒定 12.4 GB（YaRN 全上下文 43.9 GB），512K BABILong 追平全上下文 14.0，1.5M LongMemEval 唯一超过 no-doc 下限的 O(1) 方法。短板：稠密写入互相干扰，top-5 神经元重叠率 58.2%。</p>
+</li>
+<li class="article-item">
 <h2><a href="papers/code-as-pixels.html">代码即像素：让语言模型用 Python 程序接管图像扩散</a></h2>
 <div class="article-meta"><span class="article-date">2026-12-12</span><span class="article-sep">&middot;</span><span class="article-tag">扩散模型 &middot; VLM Agent &middot; 图像编辑</span></div>
 <p class="article-desc">港大/清华/丰田/NYU 的 training-free 框架：VLM agent 在去噪中途解码预览图，用 Python 直接改像素，RGB 差分自动生成 mask，冻结扩散只重画改动区——未编辑像素零重建。多轮编辑 10 轮成功率 96% vs 单轮编辑器 0–7%；Qwen-Image 七基准 69.9→79.9 超 Nano-Banana-Pro，MiniMax-H3 加测试时扩展 Elo 1134.1 登顶反超闭源；RISEBench++ 42% 为开源基线 3 倍。开源与闭源的差距来自文本条件接口而非生成容量。</p>
