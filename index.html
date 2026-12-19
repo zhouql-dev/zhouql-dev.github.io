@@ -264,6 +264,21 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/fast-weight-attention.html">注意力即学习：Fast Weight Attention 让固定大小的记忆边读边学</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-19</span><span class="article-sep">&middot;</span><span class="article-tag">Fast Weight &middot; 线性注意力 &middot; 持续学习</span></div>
+<p class="article-desc">Fast Weight Attention 把循环状态更新从“架构里的一个方框”还原成一条在线学习规则：read-after-write 语义下真正被揭示的训练对是 (ϕ(k<sub>t−1</sub>), v<sub>t</sub>)，不是通行的 same-step 配对 (ϕ(k<sub>t</sub>), v<sub>t</sub>)——一个下标之差，架构和算力都不变，学到的记忆却朝两个方向走。步长借 NLMS 归一化成 η=β/(‖x‖²+λ+ε)，β 由慢权重现场生成，λ 管全局遗忘；λ、ε 归零即精确退回 1960 年代的经典 NLMS 递归。124–130M 参数、50B token：FineWeb-Edu 困惑度 17.10 对 Gated DeltaNet 17.32，但 WikiText/LMB 上是基线更好，论文自称 not a uniform win。真正拉开差距的是变长加法外推（33–48 位）：Falcon-3A.3 均分 87.2、Falcon-1A.3 85.9，Mamba-2 75.2、Transformer 65.8。</p>
+</li>
+<li class="article-item">
+<h2><a href="papers/self-consolidating-language-models.html">SCoL：让大模型自己决定，把上下文写进哪几层</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-19</span><span class="article-sep">&middot;</span><span class="article-tag">上下文固化 &middot; Meta-RL &middot; 持续学习</span></div>
+<p class="article-desc">SCoL（Self-Consolidating Language Models）把长上下文重构成持续学习问题：每来一段上下文，模型自己用一句文本指令说出“改哪几层”（最多 10 层，Qwen2.5-7B 共 28 层），给选中层挂 LoRA 做一次更新再合并进基座——所有候选动作的内循环超参相同，所以模型学的是“往哪儿适应”。因为已提交的更新会改变下一次做选择的模型，训练必须是 meta-RL，奖励是“吸收 − λ·遗忘”，优化用 IPO 而不是 SFT（SFT 训一轮后只剩 23–28 种输出）。SQuAD 100 段流上 40.66% 即时 / 31.00% 保持，唯一单独构成 Pareto 前沿，也是唯一保持率高于“只提示基座”的方法；去掉遗忘项保持率掉到 25.14%。LongBench v2 无标注固化 41.9%（全上下文 37.8%）；跑完 100 段 5-shot MMLU 74.19→73.56，基线全掉到 71 上下。学到的选层稀疏地落在 Fisher 信息高的层：recall@10 42.9% 对随机 35.7%。</p>
+</li>
+<li class="article-item">
+<h2><a href="papers/test-time-self-pretraining.html">自编教材：让模型把自己重新预训练一遍</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-19</span><span class="article-sep">&middot;</span><span class="article-tag">Test-Time Self-Pretraining &middot; 持续学习 &middot; 自生数据</span></div>
+<p class="article-desc">TTSP（test-time self-pretraining）把部署后的改权重做成四步闭环：模型自提任务 → 带工具（glob/grep/read/write/终端）进环境跑 → 把轨迹写成文档 → 当纯文本做 next-token prediction 把自己再训一遍，并刻意不训 reasoning、不训工具调用、不加 chat template（训整条轨迹两个域都掉分）。Qwen3.5-9B 在合成律所 C&amp;H 上基座通过率 3.62%，同样 100M token 预算下训原始环境文档掉到 3.23%、训工具原始观测掉到 2.55%、训自写文档 4.50%、再加少量 replay 7.45%——基座两倍。方程域 34.7%→40.9%，CS 312 闭卷 rubric 56.5%→69.8%，难题也在稳定上升。代价：每个最终文档 token 要花 20–25 个探索写作 token（法律域生成 8.4B 只留 424M）；方程域推到 350M 反而从 40.9% 掉回 38.6%。最值得盯的一条：TTSP 后在 held-out 文档上的困惑度能预测后续 RL 表现（基座 RL 后 57.4%，TTSP-350M 后超 70%）。</p>
+</li>
+<li class="article-item">
 <h2><a href="papers/flex-failure-search.html">谢谢你的失败：FLEx 把错误尝试变成搜索的方向</a></h2>
 <div class="article-meta"><span class="article-date">2026-12-17</span><span class="article-sep">&middot;</span><span class="article-tag">Test-Time Scaling &middot; 对比解码 &middot; 推理</span></div>
 <p class="article-desc">Meta Superintelligence Labs / UC Berkeley 把「把错误放回上下文反而更差」这个反复被观测的现象翻译成机制：失败上下文的实质是分布位移，可测就能外推掉。解码时同一模型跑干净 + 失败两份上下文，logit 外推 z=(1+λ)·z_clean−λ·z_failure，负向条件第一次是这一题上的真实失败（online、按题定制、零训练）。8 模型 6 benchmark，solve@8 均值 42.81→46.15（比独立采样 +3.3pp、比顺序修订 +11.5pp），唯一在全部 8 个模型上 95% 置信区间都不含零的方法，多样性反而多 5.9pp。代码域要反向外推——方向本身成了反馈信息量的指示器。用 FLEx 轨迹做 SFT，token 匹配下 pass@8 +5.7 对 +0.3。</p>
