@@ -274,10 +274,10 @@ ol.ref li:target { background: var(--mark); border-radius: 4px; }
     </section>
     <section id="s2">
       <h2>二、第一级台阶（5–7 月）：先承认「能力在模型之外」</h2>
-      <p>这阶段的发现是：模型不是能力的全部。同一套权重，外面换一套结构，表现会差很远——十月的 VISTA 后来把这句量化成了同一个模型从 13 分到 100 分<sup class="cite"><a href="#ref-6">[6]</a></sup>。六月的《当 AI 构建自身》<sup class="cite"><a href="#ref-7">[7]</a></sup>和《LLM 自改进全景》<sup class="cite"><a href="#ref-8">[8]</a></sup>、七月的《自改进 Agent 全景综述》<sup class="cite"><a href="#ref-9">[9]</a></sup>，还在讲「自己改自己」，但改的对象已经悄悄从权重挪到了 harness。</p>
+      <p>这阶段的发现是：模型不是能力的全部。同一套权重，外面换一套结构，表现会差很远——十月的 VISTA 后来把这句量化成了同一个模型从 13.33 分到 99.00 分<sup class="cite"><a href="#ref-6">[6]</a></sup>。六月的《当 AI 构建自身》<sup class="cite"><a href="#ref-7">[7]</a></sup>和《LLM 自改进全景》<sup class="cite"><a href="#ref-8">[8]</a></sup>、七月的《自改进 Agent 全景综述》<sup class="cite"><a href="#ref-9">[9]</a></sup>，还在讲「自己改自己」，但改的对象已经悄悄从权重挪到了 harness。</p>
       <figure>
         <img src="half-year-ai-survey-v2/figures/vista-fig5.png" alt="VISTA：同一模型在不同 harness 配置下" loading="lazy" decoding="async">
-        <figcaption>GPT-5.6 Sol 在逐步加厚的 harness 配置下跑 ARC-AGI-3：RHAE 从 13.33 升到 99.00，完成的游戏从 4 个到 100 个。同一个模型，中间只隔一个 harness。（原文 Figure 5）</figcaption>
+        <figcaption>GPT-5.6 Sol 在逐步加厚的 harness 配置下跑 ARC-AGI-3：RHAE 从 13.33 升到 99.00，完成的游戏占比从 4% 到 100%。同一个模型，中间只隔一个 harness。（原文 Figure 5）</figcaption>
       </figure>
     </section>
     <section id="s3">
@@ -287,7 +287,7 @@ ol.ref li:target { background: var(--mark); border-radius: 4px; }
         <img src="half-year-ai-survey-v2/figures/gsme-fig1.png" alt="GSME：手工工程 vs 自演化" loading="lazy" decoding="async">
         <figcaption>上面是传统 harness 手工工程：评估 → 人工分析 → 手改；下面是 HarnessBank 的自演化：诊断、批量生成候选、筛选、严格选择。（原文 Figure 1）</figcaption>
       </figure>
-      <p>九月，WHALE 的标题直接把结论说了：模型和脚手架，别再单练了<sup class="cite"><a href="#ref-14">[14]</a></sup>。同一个月，NeoHorse-1 把推理路由日志变成训练数据<sup class="cite"><a href="#ref-15">[15]</a></sup>，SIFT 把自我改进的考官成本砍到 1/136<sup class="cite"><a href="#ref-16">[16]</a></sup>。十月：MASS 把「自己出题、自己组队、自己进化」的多智能体协作焊进权重<sup class="cite"><a href="#ref-17">[17]</a></sup>；VERA 指出自进化 agent 的真正瓶颈不是算法，而是环境<sup class="cite"><a href="#ref-18">[18]</a></sup>；Terminal-RSI 连裁判也一起进化<sup class="cite"><a href="#ref-19">[19]</a></sup>；Harness² 让 agent 改自己的 harness，而且越改越会改<sup class="cite"><a href="#ref-20">[20]</a></sup>；Agent Lightning 把 Agent Harness 直接拉进 RL 训练循环<sup class="cite"><a href="#ref-21">[21]</a></sup>。<strong>训练对象从「模型参数」变成了三件套；分工和归因成了核心问题。</strong></p>
+      <p>九月，WHALE 的标题直接把结论说了：模型和脚手架，别再单练了<sup class="cite"><a href="#ref-14">[14]</a></sup>。同一个月，NeoHorse-1 把推理路由日志变成训练数据<sup class="cite"><a href="#ref-15">[15]</a></sup>，SIFT 把自我改进的考官成本砍到 1/136<sup class="cite"><a href="#ref-16">[16]</a></sup>。十月：MASS 把「自己出题、自己组队、自己进化」的多智能体协作焊进权重<sup class="cite"><a href="#ref-17">[17]</a></sup>；VERA 指出自进化 agent 的真正瓶颈不是算法，而是环境<sup class="cite"><a href="#ref-18">[18]</a></sup>；Terminal-RSI 连裁判也一起进化<sup class="cite"><a href="#ref-19">[19]</a></sup>；Harness² 让 agent 改自己的 harness，而且越改越会改<sup class="cite"><a href="#ref-20">[20]</a></sup>。更早的八月，Agent Lightning 已经把 Agent Harness 直接拉进 RL 训练循环<sup class="cite"><a href="#ref-21">[21]</a></sup>。<strong>训练对象从「模型参数」变成了三件套；分工和归因成了核心问题。</strong></p>
       <figure>
         <img src="half-year-ai-survey-v2/figures/whale-fig1.png" alt="WHALE：权重与 harness 联合优化" loading="lazy" decoding="async">
         <figcaption>WHALE 把权重和 harness 放在同一张搜索图上联合优化（左）；右图是三个任务上的对比：只改 harness、只改权重、提示加权重、harness 加权重。（原文 Figure 1）</figcaption>
@@ -316,7 +316,7 @@ ol.ref li:target { background: var(--mark); border-radius: 4px; }
       <p>这条拉扯说明「协同」不是谁取代谁：<strong>能被标准化、能被验证的 harness 能力，最终会被收进模型；不能被收编的部分（验证器、环境、工作流、组织方式）留在外面，继续长出下一轮 harness。</strong> 谁在这两层之间迁移得快，谁就领先半个版本。</p>
       <figure>
         <img src="half-year-ai-survey-v2/figures/coevo-fig1.png" alt="CoEvo-RSI：40 轮共演化的 held-out 成功率" loading="lazy" decoding="async">
-        <figcaption>Terminal-Bench 2 和 SearchQA 上 40 轮共演化的 held-out 成功率。CoEvo-RSI 起步不是最快，但约 18 轮后反超，成为最强的一条线。（原文 Figure 1）</figcaption>
+        <figcaption>Terminal-Bench 2 和 SearchQA 上 40 轮共演化的 held-out 成功率。CoEvo-RSI 起步不是最快，但 18 轮左右后反超，成为最强的一条线。（原文 Figure 1）</figcaption>
       </figure>
     </section>
     <section id="s5">
