@@ -264,6 +264,11 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/coevo-rsi.html">别再让模型和框架抢同一份经验——自改进 agent 要学会"这次该怪谁"</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-21</span><span class="article-sep">&middot;</span><span class="article-tag">自改进 agent &middot; 模型–harness 共演化 &middot; Credit Assignment</span></div>
+<p class="article-desc">自改进系统的两条腿——模型 RL 训练与 harness 代码进化——共用一份轨迹经验时必然左右脚互绊：旧模型配新框架掉分（35.4→33.0），全共享经验 13 轮见顶后崩到 26.9。CoEvo-RSI 把"这次经验该喂给谁"做成显式路由：Behavioral-Change Δ 捕捉对方更新造成的行为变化（null correction 去噪），Self-Judgment 对失败做事后归因，干预反馈系数 β 先验证归因成功率再加权（q<sub>t</sub> 超 50% 才升权，弱裁判自动失声）。四基准 40 轮全部第一，均值 50.1 vs 最强基线 45.6，三个基准收在峰值；归因占比随训练从 harness 漂向模型（76%→41%）。对做 harness 的人：改了 prompt 反而坏了，多半是经验喂错了对象。</p>
+</li>
+<li class="article-item">
 <h2><a href="papers/fast-weight-attention.html">注意力即学习：Fast Weight Attention 让固定大小的记忆边读边学</a></h2>
 <div class="article-meta"><span class="article-date">2026-12-19</span><span class="article-sep">&middot;</span><span class="article-tag">Fast Weight &middot; 线性注意力 &middot; 持续学习</span></div>
 <p class="article-desc">Fast Weight Attention 把循环状态更新从“架构里的一个方框”还原成一条在线学习规则：read-after-write 语义下真正被揭示的训练对是 (ϕ(k<sub>t−1</sub>), v<sub>t</sub>)，不是通行的 same-step 配对 (ϕ(k<sub>t</sub>), v<sub>t</sub>)——一个下标之差，架构和算力都不变，学到的记忆却朝两个方向走。步长借 NLMS 归一化成 η=β/(‖x‖²+λ+ε)，β 由慢权重现场生成，λ 管全局遗忘；λ、ε 归零即精确退回 1960 年代的经典 NLMS 递归。124–130M 参数、50B token：FineWeb-Edu 困惑度 17.10 对 Gated DeltaNet 17.32，但 WikiText/LMB 上是基线更好，论文自称 not a uniform win。真正拉开差距的是变长加法外推（33–48 位）：Falcon-3A.3 均分 87.2、Falcon-1A.3 85.9，Mamba-2 75.2、Transformer 65.8。</p>
