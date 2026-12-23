@@ -264,6 +264,11 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/catalyzed-finetuning.html">预训练数据是催化剂，不是原料：post-trained 模型持续学习该换个目标了</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-23</span><span class="article-sep">&middot;</span><span class="article-tag">持续学习 &middot; 催化微调 &middot; post-training &middot; 权重嫁接</span></div>
+<p class="article-desc">base checkpoint 正从开源生态消失，grafting 这条持续学习路线的前提随之塌掉。Catalyzed Finetuning 先让 post-trained 模型用 300M token 预训练数据温习一遍，装出一个预训练模型，在它上面学新任务，再把这次预训练产生的位移整个减掉、只移植新任务更新：θ = θ_post + λ(θ_synft − θ_syn)。四个设置新任务收益 1.4×–3.8×，旧任务 AIME 2025 全部反升；不减除就崩，拿高斯噪声或不学习替换 donor 也不行。真正要修的不是遗忘，是学会学。</p>
+</li>
+<li class="article-item">
 <h2><a href="papers/half-year-ai-survey-v2.html">模型与 Harness 的「收编」循环：2026 年 5–12 月 AI 研究趋势综述</a></h2>
 <div class="article-meta"><span class="article-date">2026-12-21</span><span class="article-sep">&middot;</span><span class="article-tag">综述 · 模型与 Harness · 收编循环 · 持续学习</span></div>
 <p class="article-desc">205 篇文章，一条主线：模型与 harness 的边界一直在动——harness 先探出能力，再被训练、蒸馏进权重，变强的模型又撑起新 harness。九张原图作证，从 VISTA 的 13.33 分到 99.00 分，到 SCoL、FWEM 把记忆写进权重。</p>
