@@ -264,6 +264,11 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/parattt.html">内循环的梯度轨迹是可以猜出来的：ParaTTT 把 TTT 的串行循环变成不动点迭代</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-24</span><span class="article-sep">&middot;</span><span class="article-tag">TTT &middot; 并行训练 &middot; 不动点迭代 &middot; 记忆架构</span></div>
+<p class="article-desc">TTT 类记忆的命门是 inner-loop 梯度只能沿序列一步步算，上下文越长串行越贵。ParaTTT 把"精确 online GD 递推"重述成一个不动点：每段上下文并行猜两步梯度轨迹、再迭代精化逼近精确解——N=2 在 4K context 下以 38× 更快达到串行 TTT-MLP 的逐块误差，340M 全模型训练吞吐 7.3× 于 TTT-MLP，困惑度与 SWDE/FDA 召回均压过 Gated DeltaNet 和 Mamba-2。精确解不需要被逐步执行，只需要被逼近。</p>
+</li>
+<li class="article-item">
 <h2><a href="papers/catalyzed-finetuning.html">预训练数据是催化剂，不是原料：post-trained 模型持续学习该换个目标了</a></h2>
 <div class="article-meta"><span class="article-date">2026-12-23</span><span class="article-sep">&middot;</span><span class="article-tag">持续学习 &middot; 催化微调 &middot; post-training &middot; 权重嫁接</span></div>
 <p class="article-desc">base checkpoint 正从开源生态消失，grafting 这条持续学习路线的前提随之塌掉。Catalyzed Finetuning 先让 post-trained 模型用 300M token 预训练数据温习一遍，装出一个预训练模型，在它上面学新任务，再把这次预训练产生的位移整个减掉、只移植新任务更新：θ = θ_post + λ(θ_synft − θ_syn)。四个设置新任务收益 1.4×–3.8×，旧任务 AIME 2025 全部反升；不减除就崩，拿高斯噪声或不学习替换 donor 也不行。真正要修的不是遗忘，是学会学。</p>
