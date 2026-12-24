@@ -264,6 +264,11 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/looped-convnext.html">感受野随 pass 生长：循环视觉模型不需要自注意力</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-25</span><span class="article-sep">&middot;</span><span class="article-tag">循环网络 &middot; 视觉归纳偏置 &middot; 感受野 &middot; DINO</span></div>
+<p class="article-desc">让同一个 ConvNeXt block 循环用 r 遍，能不能不要自注意力？JHU 在参数对齐的同一张考卷上给出否定：分类（6-pass 81.55 vs 循环 ViT-5 的 79.50）、DINO 自监督（kNN 67.72，参数少 9% 且 FLOPs 少 38%）、图像生成（hourglass FID 18.93 vs 24.85）三条线全胜。机制不神秘——感受野随 pass 生长：第一遍 13&times;13，第三遍 37&times;37，第六遍覆盖整个 56&times;56 网格。代价是 width 语义未变（shape bias 没涨）与规模上限低。</p>
+</li>
+<li class="article-item">
 <h2><a href="papers/skill2env.html">你为 Claude Code 写的 Skill，NVIDIA 正在把它编译成 Agent 考场</a></h2>
 <div class="article-meta"><span class="article-date">2026-12-24</span><span class="article-sep">&middot;</span><span class="article-tag">Agentic RL &middot; Skill 库 &middot; 终端考场 &middot; rubric 奖励</span></div>
 <p class="article-desc">社区写的 3.4k 个 Agent Skills 被 NVIDIA 编译成 8k 个可执行、可验证的终端 RL 考场：planner 从 Skill 分解工作流，creator 按"环境→指令→测试→rubric→参考解"的冻结顺序构建，Oracle/NOP 双验收把关。150 步 FlashREINFORCE 让 Qwen3.8-27B 在 Terminal-Bench 2.1 上 +9.0、S2EBench +21.9 score；75% 考场可溯源到源 Skill，rubric 通道让模型行为更贴近 Skill 作者的期望（偏好 73% vs 54.5%）——代价是 benchmark 分涨得少。Skill 库正在变成一份免费标注的监督信号。</p>
