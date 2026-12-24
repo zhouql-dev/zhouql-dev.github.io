@@ -264,6 +264,11 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/skill2env.html">你为 Claude Code 写的 Skill，NVIDIA 正在把它编译成 Agent 考场</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-24</span><span class="article-sep">&middot;</span><span class="article-tag">Agentic RL &middot; Skill 库 &middot; 终端考场 &middot; rubric 奖励</span></div>
+<p class="article-desc">社区写的 3.4k 个 Agent Skills 被 NVIDIA 编译成 8k 个可执行、可验证的终端 RL 考场：planner 从 Skill 分解工作流，creator 按"环境→指令→测试→rubric→参考解"的冻结顺序构建，Oracle/NOP 双验收把关。150 步 FlashREINFORCE 让 Qwen3.8-27B 在 Terminal-Bench 2.1 上 +9.0、S2EBench +21.9 score；75% 考场可溯源到源 Skill，rubric 通道让模型行为更贴近 Skill 作者的期望（偏好 73% vs 54.5%）——代价是 benchmark 分涨得少。Skill 库正在变成一份免费标注的监督信号。</p>
+</li>
+<li class="article-item">
 <h2><a href="papers/parattt.html">内循环的梯度轨迹是可以猜出来的：ParaTTT 把 TTT 的串行循环变成不动点迭代</a></h2>
 <div class="article-meta"><span class="article-date">2026-12-24</span><span class="article-sep">&middot;</span><span class="article-tag">TTT &middot; 并行训练 &middot; 不动点迭代 &middot; 记忆架构</span></div>
 <p class="article-desc">TTT 类记忆的命门是 inner-loop 梯度只能沿序列一步步算，上下文越长串行越贵。ParaTTT 把"精确 online GD 递推"重述成一个不动点：每段上下文并行猜两步梯度轨迹、再迭代精化逼近精确解——N=2 在 4K context 下以 38× 更快达到串行 TTT-MLP 的逐块误差，340M 全模型训练吞吐 7.3× 于 TTT-MLP，困惑度与 SWDE/FDA 召回均压过 Gated DeltaNet 和 Mamba-2。精确解不需要被逐步执行，只需要被逼近。</p>
