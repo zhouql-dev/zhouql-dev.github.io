@@ -264,6 +264,11 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/mergeworld.html">权重平均是共识过滤器：独家知识静默腰斩，解药只是把预算对半分</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-26</span><span class="article-sep">&middot;</span><span class="article-tag">模型合并 &middot; 权重平均 &middot; 事实留存 &middot; 持续学习</span></div>
+<p class="article-desc">把两个 fine-tuned 分支做权重平均，共享事实几乎无损（96&ndash;99%），分支独有事实却只剩 29.4&ndash;47.2%&mdash;&mdash;不是灾难性遗忘，是曝光预算被均分后的静默稀释。MergeWorld 基准给出分配律：把固定 token 预算按 K/2 对半分给两分支，pooled 留存从 26.9% 回到 90.0%，胜过 TIES 合并、逼近联合训练；&Delta;NLL 阈值 t=2.0 能提前召回 70&ndash;81% 将被丢掉的事实（误报 4&ndash;12%）。5 个开源 1.5B&ndash;8B 模型 10/10 分支复现 G&lt;R&lt;S 序，Qwen2.5-7B Math→Instruct 合并丢掉 64.0pp 数学独家事实。合并不是免费的共识，是要付独家知识账单的。</p>
+</li>
+<li class="article-item">
 <h2><a href="papers/looped-convnext.html">感受野随 pass 生长：循环视觉模型不需要自注意力</a></h2>
 <div class="article-meta"><span class="article-date">2026-12-25</span><span class="article-sep">&middot;</span><span class="article-tag">循环网络 &middot; 视觉归纳偏置 &middot; 感受野 &middot; DINO</span></div>
 <p class="article-desc">让同一个 ConvNeXt block 循环用 r 遍，能不能不要自注意力？JHU 在参数对齐的同一张考卷上给出否定：分类（6-pass 81.55 vs 循环 ViT-5 的 79.50）、DINO 自监督（kNN 67.72，参数少 9% 且 FLOPs 少 38%）、图像生成（hourglass FID 18.93 vs 24.85）三条线全胜。机制不神秘——感受野随 pass 生长：第一遍 13&times;13，第三遍 37&times;37，第六遍覆盖整个 56&times;56 网格。代价是 width 语义未变（shape bias 没涨）与规模上限低。</p>
