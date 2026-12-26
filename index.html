@@ -264,6 +264,11 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/neural-network-of-transformers.html">64 个细胞共用 1 个 block：Transformer 的长度泛化，靠的是“心智社会”</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-26</span><span class="article-sep">&middot;</span><span class="article-tag">循环网络 &middot; 长度泛化 &middot; 多状态并行 &middot; 参数共享</span></div>
+<p class="article-desc">循环 Transformer 的软肋是长度泛化：一个 token 一份状态，P 遍计算全部挤在同一根向量里。NNT 把计算拆进 8&times;8 细胞网格--64 个 cell 各持一份完整状态，靠静态线性通道互传 scaled copies 与 rank-1 校正，无 attention、无 softmax，通信成本线性于长度。64 个细胞共享 1 个 Transformer block 仅 57K 参数，排序长度泛化 93.3%，胜过 4 倍参数的 looped Transformer（80.3%）；时间步 parity 训练只看 &le;40 token、测试拉到 1,000 token 仍满分。代价清单同样诚实：parity 必须独立 block（&minus;36.0pp）、检索召回 9.2 远输 DNC 68.4、语言模型只打平（GPT-2 small 3.156 vs 3.179 nats）且带 skips 吞吐低 5&ndash;13 倍。</p>
+</li>
+<li class="article-item">
 <h2><a href="papers/mergeworld.html">权重平均是共识过滤器：独家知识静默腰斩，解药只是把预算对半分</a></h2>
 <div class="article-meta"><span class="article-date">2026-12-26</span><span class="article-sep">&middot;</span><span class="article-tag">模型合并 &middot; 权重平均 &middot; 事实留存 &middot; 持续学习</span></div>
 <p class="article-desc">把两个 fine-tuned 分支做权重平均，共享事实几乎无损（96&ndash;99%），分支独有事实却只剩 29.4&ndash;47.2%&mdash;&mdash;不是灾难性遗忘，是曝光预算被均分后的静默稀释。MergeWorld 基准给出分配律：把固定 token 预算按 K/2 对半分给两分支，pooled 留存从 26.9% 回到 90.0%，胜过 TIES 合并、逼近联合训练；&Delta;NLL 阈值 t=2.0 能提前召回 70&ndash;81% 将被丢掉的事实（误报 4&ndash;12%）。5 个开源 1.5B&ndash;8B 模型 10/10 分支复现 G&lt;R&lt;S 序，Qwen2.5-7B Math→Instruct 合并丢掉 64.0pp 数学独家事实。合并不是免费的共识，是要付独家知识账单的。</p>
