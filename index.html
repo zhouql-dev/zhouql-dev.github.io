@@ -264,6 +264,11 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/spatial-intelligence-handbook.html">空间智能:给世界中心 AI 画一个闭环</a></h2>
+<div class="article-meta"><span class="article-date">2026-12-27</span><span class="article-sep">&middot;</span><span class="article-tag">空间智能 &middot; 世界模型 &middot; agent 闭环 &middot; 综述</span></div>
+<p class="article-desc">662 页、39 位作者的 handbook,把"空间智能"重画成一张闭环图:世界中心的表示 R<sub>S</sub> + 四个算子,状态更新式 &Psi;<sub>S</sub>(公式 2.8)就是 agent 的世界状态对账本。Fei-Fei Li 说多模态模型是 "wordsmiths in the dark",LeCun 说文本像素路线是 off-ramp,同一个缺口。最狠一刀在 Part V 评测:RefCOCO 90 分饱和但标注错 14%/24%/5%,对抗版跌至 60%,拒答率为 0,而 &Psi;<sub>S</sub> 从未被单独评估过。工程启示:世界状态滞后量应作为部署指标,持久地图是攻击面。</p>
+</li>
+<li class="article-item">
 <h2><a href="papers/neural-network-of-transformers.html">64 个细胞共用 1 个 block：Transformer 的长度泛化，靠的是“心智社会”</a></h2>
 <div class="article-meta"><span class="article-date">2026-12-26</span><span class="article-sep">&middot;</span><span class="article-tag">循环网络 &middot; 长度泛化 &middot; 多状态并行 &middot; 参数共享</span></div>
 <p class="article-desc">循环 Transformer 的软肋是长度泛化：一个 token 一份状态，P 遍计算全部挤在同一根向量里。NNT 把计算拆进 8&times;8 细胞网格--64 个 cell 各持一份完整状态，靠静态线性通道互传 scaled copies 与 rank-1 校正，无 attention、无 softmax，通信成本线性于长度。64 个细胞共享 1 个 Transformer block 仅 57K 参数，排序长度泛化 93.3%，胜过 4 倍参数的 looped Transformer（80.3%）；时间步 parity 训练只看 &le;40 token、测试拉到 1,000 token 仍满分。代价清单同样诚实：parity 必须独立 block（&minus;36.0pp）、检索召回 9.2 远输 DNC 68.4、语言模型只打平（GPT-2 small 3.156 vs 3.179 nats）且带 skips 吞吐低 5&ndash;13 倍。</p>
