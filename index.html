@@ -264,6 +264,12 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/online-context-distillation.html">前向即训练：把长文档从 KV cache 蒸馏进 80 MiB 适配器</a></h2>
+<div class="article-meta"><span class="article-date">2027-01-01</span><span class="article-sep">&middot;</span><span class="article-tag">上下文蒸馏 &middot; KV cache &middot; 在线学习 &middot; LoRA</span></div>
+<p class="article-desc">上下文蒸馏的&ldquo;离线税&rdquo;是两条训练管线：Attention-Patching 410 秒、backprop LoRA 194 秒，训完才能上。Derehag 把老师搬进服务本身&mdash;&mdash;同一次前向里 masking 掉文档段抠出 feature&rightarrow;target 对，在线拟合 attention 输出投影的 LoRA 适配器，70 个请求的流里记录加拟合总共 4.5 秒。Mistral 分类 77.5% vs in-context 79.0%，50 请求近收敛、三任务口径 81.6% vs 81.9%；GSM8K、写指令反超 in-context，事实型 SQuAD 是短板（0.25 vs 0.65）。经济账：3 请求 break-even，每文档 80 MiB vs 约 1 GiB KV，64 并发省 26.6%（4K）/46.9%（8K）GPU 时间，250 请求总账省 51&ndash;54%/61&ndash;62%。文档不再驻留 cache，而是蒸馏成权重随身携带。</p>
+</li>
+
+<li class="article-item">
 <h2><a href="papers/spatial-intelligence-handbook.html">空间智能:给世界中心 AI 画一个闭环</a></h2>
 <div class="article-meta"><span class="article-date">2026-12-27</span><span class="article-sep">&middot;</span><span class="article-tag">空间智能 &middot; 世界模型 &middot; agent 闭环 &middot; 综述</span></div>
 <p class="article-desc">662 页、39 位作者的 handbook,把"空间智能"重画成一张闭环图:世界中心的表示 R<sub>S</sub> + 四个算子,状态更新式 &Psi;<sub>S</sub>(公式 2.8)就是 agent 的世界状态对账本。Fei-Fei Li 说多模态模型是 "wordsmiths in the dark",LeCun 说文本像素路线是 off-ramp,同一个缺口。最狠一刀在 Part V 评测:RefCOCO 90 分饱和但标注错 14%/24%/5%,对抗版跌至 60%,拒答率为 0,而 &Psi;<sub>S</sub> 从未被单独评估过。工程启示:世界状态滞后量应作为部署指标,持久地图是攻击面。</p>
