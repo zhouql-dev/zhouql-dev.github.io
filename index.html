@@ -264,6 +264,12 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/lastkv.html">KV 缓存的深度税：LastKV 只留最后一层，把 L·T 砍到 1/L</a></h2>
+<div class="article-meta"><span class="article-date">2027-01-02</span><span class="article-sep">&middot;</span><span class="article-tag">KV cache &middot; 架构改动 &middot; 长上下文 &middot; serving</span></div>
+<p class="article-desc">KV cache 的深度账单 L&times;T 几乎没人动过：H2O 到 SnapKV 都在"每层之内"筛 token，LastKV 把刀口对准前提本身&mdash;&mdash;历史分块只留最后一层 KV，全网所有层共享，缓存 L&times;T &rarr; T+(L&minus;1)C，上下文越长越逼近 1/L。Qwen4-35B-A3B 把 10 层全局注意力收束成 1 层，&lt;0.1% 训练算力换 BF16 20.0&rarr;2.0 KiB/token（&minus;90%），16 项基准保留 95.5%；RULER 1M Core-5 99.4% 不掉点、256K 以下有 3&ndash;5% 有损；serving 1M 上下文并发 1.70&rarr;11.4 路、吞吐 4.49&times;。同一架构横跨语言、视频、3D：H3 单卡跑完 8&times;H100 都 OOM 的 146,217 帧，NVS 视角 66&rarr;1632 逐位等价。可微的共享历史让深层结论回流浅层，消融证明这条反馈路径就是质量来源。</p>
+</li>
+
+<li class="article-item">
 <h2><a href="papers/online-context-distillation.html">前向即训练：把长文档从 KV cache 蒸馏进 80 MiB 适配器</a></h2>
 <div class="article-meta"><span class="article-date">2027-01-01</span><span class="article-sep">&middot;</span><span class="article-tag">上下文蒸馏 &middot; KV cache &middot; 在线学习 &middot; LoRA</span></div>
 <p class="article-desc">上下文蒸馏的&ldquo;离线税&rdquo;是两条训练管线：Attention-Patching 410 秒、backprop LoRA 194 秒，训完才能上。Derehag 把老师搬进服务本身&mdash;&mdash;同一次前向里 masking 掉文档段抠出 feature&rightarrow;target 对，在线拟合 attention 输出投影的 LoRA 适配器，70 个请求的流里记录加拟合总共 4.5 秒。Mistral 分类 77.5% vs in-context 79.0%，50 请求近收敛、三任务口径 81.6% vs 81.9%；GSM8K、写指令反超 in-context，事实型 SQuAD 是短板（0.25 vs 0.65）。经济账：3 请求 break-even，每文档 80 MiB vs 约 1 GiB KV，64 并发省 26.6%（4K）/46.9%（8K）GPU 时间，250 请求总账省 51&ndash;54%/61&ndash;62%。文档不再驻留 cache，而是蒸馏成权重随身携带。</p>
