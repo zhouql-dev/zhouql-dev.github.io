@@ -264,6 +264,12 @@
       <div class="section-label" >论文解读</div>
         <ul class="article-list">
 <li class="article-item">
+<h2><a href="papers/action-not-pixels.html">别传画面，传动作：1080p 视频挤进 1 kbps 的状态-动作分离</a></h2>
+<div class="article-meta"><span class="article-date">2027-01-02</span><span class="article-sep">&middot;</span><span class="article-tag">视频传输 &middot; 生成式通信 &middot; 世界模型 &middot; 视频监控</span></div>
+<p class="article-desc">发送端不传画面，传动作：稀疏 RGB 关键帧是状态，低频单目深度是动作代理，接收端用冻结的 Video DeltaNet 按&ldquo;上一帧+动作&rdquo;补全 1080p 画面。精选 8 条序列压到 0.90 kbps 正对标题，默认 6.44 kbps 的 DISTS 0.085 优于 67 kbps 的 AV1（0.113）与 20 kbps 的 GenRA（0.088）；深度流 3.35 kbps 拿 Edge-F1 0.868，H.264 oracle 要 182 kbps。带宽省一个量级，边界同样清楚：脑补帧不可作证据，取证场景只有关键帧可信。</p>
+</li>
+
+<li class="article-item">
 <h2><a href="papers/lastkv.html">KV 缓存的深度税：LastKV 只留最后一层，把 L·T 砍到 1/L</a></h2>
 <div class="article-meta"><span class="article-date">2027-01-02</span><span class="article-sep">&middot;</span><span class="article-tag">KV cache &middot; 架构改动 &middot; 长上下文 &middot; serving</span></div>
 <p class="article-desc">KV cache 的深度账单 L&times;T 几乎没人动过：H2O 到 SnapKV 都在"每层之内"筛 token，LastKV 把刀口对准前提本身&mdash;&mdash;历史分块只留最后一层 KV，全网所有层共享，缓存 L&times;T &rarr; T+(L&minus;1)C，上下文越长越逼近 1/L。Qwen4-35B-A3B 把 10 层全局注意力收束成 1 层，&lt;0.1% 训练算力换 BF16 20.0&rarr;2.0 KiB/token（&minus;90%），16 项基准保留 95.5%；RULER 1M Core-5 99.4% 不掉点、256K 以下有 3&ndash;5% 有损；serving 1M 上下文并发 1.70&rarr;11.4 路、吞吐 4.49&times;。同一架构横跨语言、视频、3D：H3 单卡跑完 8&times;H100 都 OOM 的 146,217 帧，NVS 视角 66&rarr;1632 逐位等价。可微的共享历史让深层结论回流浅层，消融证明这条反馈路径就是质量来源。</p>
